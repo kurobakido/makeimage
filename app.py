@@ -20,21 +20,13 @@ if st.button("이미지 생성하기"):
     if not prompt:
         st.warning("그리고 싶은 내용을 입력해주세요.")
     else:
-        with st.spinner("🎨 그림 그리는 중... (최대 1분 정도 걸릴 수 있어요)"):
-            try:
-                url = f"https://image.pollinations.ai/prompt/{quote(prompt)}"
-                res = requests.get(
-                    url,
-                    params={"width": width, "height": height, "model": "flux", "nologo": "true"},
-                    timeout=120,
-                )
-                res.raise_for_status()
-                st.success("완료!")
-                st.image(res.content, use_container_width=True)
-                st.download_button("이미지 저장", res.content, file_name="image.jpg", mime="image/jpeg")
-            except Exception as e:
-                st.error(f"오류가 발생했습니다: {e}")
-                st.info("15초 정도 기다렸다가 다시 눌러보세요. 연속으로 누르면 제한에 걸릴 수 있어요.")
+        url = (
+            f"https://image.pollinations.ai/prompt/{quote(prompt)}"
+            f"?width={width}&height={height}&model=flux&nologo=true"
+        )
+        st.success("이미지가 준비됐어요! 아래 버튼을 눌러 확인하세요.")
+        st.link_button("🖼️ 이미지 확인하기", url)
+
 
 st.markdown("---")
 st.caption("💡 tip: 프롬프트는 영어로 쓰고 '스타일'이나 '색상'을 명시하면 더 잘 나와요!")
